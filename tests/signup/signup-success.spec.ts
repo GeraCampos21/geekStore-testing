@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { SignupPage } from '../pages/SignupPage';
+import { SignupPage } from '../../pages/SignupPage';
+
 
 test('TC-002 - Registrar usuario correctamente', async ({ page }) => {
 
@@ -8,12 +9,13 @@ test('TC-002 - Registrar usuario correctamente', async ({ page }) => {
   const timestamp = Date.now();
 
   const user = {
-    phone: '77778888',
-    email: `gera${timestamp}@gmail.com`,
-    username: `gera${timestamp}`,
-    firstName: 'Gerardo',
-    lastName: 'Campos',
-    password: 'Password123!'
+    phone: '77-fgf4541',
+    email: `bryan${timestamp}@gmail.com`,
+    username: `bryan${timestamp}`,
+    firstName: 'Bryan',
+    lastName: 'Guzman',
+    password: 'Password123!',
+    confirmPassword: 'Password123!',
   };
 
   console.log('Usuario creado:', user);
@@ -26,7 +28,7 @@ test('TC-002 - Registrar usuario correctamente', async ({ page }) => {
 
   // Validar resultado del registro
   await expect(page).toHaveURL('https://testing.geekqa.net/public_html/public/index.php');
+  
 
 });
 
-// Aquí validaremos el resultado esperado

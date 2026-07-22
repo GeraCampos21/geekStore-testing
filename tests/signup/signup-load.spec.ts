@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SignupPage } from '../pages/SignupPage';
+import { SignupPage } from '../../pages/SignupPage';
 
 test('TC-001 - Verificar que la página Sign Up cargue correctamente', async ({ page }) => {
 

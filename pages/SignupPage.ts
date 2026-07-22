@@ -69,37 +69,69 @@ export class SignupPage {
 
   }
 
+  async fillForm(user: {
+  phone?: string;
+  email?: string;
+  username?: string;
+  firstName?: string;
+  lastName?: string;
+  password?: string;
+  confirmPassword?: string;
+}) {
 
-  async register(user: {
-    phone: string;
-    email: string;
-    username: string;
-    firstName: string;
-    lastName: string;
-    password: string;
-  }) {
-
-
+  if (user.phone !== undefined)
     await this.phone.fill(user.phone);
 
+  if (user.email !== undefined)
     await this.email.fill(user.email);
 
+  if (user.username !== undefined)
     await this.username.fill(user.username);
 
+  if (user.firstName !== undefined)
     await this.firstName.fill(user.firstName);
 
+  if (user.lastName !== undefined)
     await this.lastName.fill(user.lastName);
 
+  if (user.password !== undefined)
     await this.password.fill(user.password);
 
-    await this.confirmPassword.fill(user.password);
+  if (user.confirmPassword !== undefined)
+    await this.confirmPassword.fill(user.confirmPassword);
+
+}
 
 
-    await Promise.all([
-      this.page.waitForLoadState('networkidle'),
-      this.signUpButton.click()
-    ]);
+  async submit() {
+  await this.signUpButton.click();
+}
+
+
+  async register(user: {
+  phone: string;
+  email: string;
+  username: string;
+  firstName: string;
+  lastName: string;
+  password: string;
+  confirmPassword: string;
+}) {
+
+  await this.fillForm({
+    phone: user.phone,
+    email: user.email,
+    username: user.username,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    password: user.password,
+    confirmPassword: user.confirmPassword
+});
+
+  await this.submit();
+
+}
+
 
   }
 
-}
