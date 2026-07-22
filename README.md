@@ -17,7 +17,7 @@ Las pruebas corren contra el ambiente en vivo:
 ```bash
 npm ci
 npx playwright install --with-deps
-```
+``` 
 
 ## Uso
 
