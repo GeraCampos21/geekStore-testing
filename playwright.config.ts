@@ -21,6 +21,9 @@ export default defineConfig({
     screenshot: 'on',
 
     video: 'on',
+     launchOptions: {
+    slowMo: 1000, // Espera 2 segundo entre acciones
+  },
   },
 
   projects: [

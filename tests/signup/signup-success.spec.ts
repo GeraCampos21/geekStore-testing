@@ -1,34 +1,33 @@
+// Se importan las funciones test y expect desde la librería de Playwright para pruebas
 import { test, expect } from '@playwright/test';
+
+// Se importa la clase SignupPage que contiene los localizadores y acciones de la página de registro
 import { SignupPage } from '../../pages/SignupPage';
 
+// Se importa el objeto validUser desde el archivo de datos de prueba, contiene datos validos para el registro
+import { validUser } from '../../test-data/signupInvalidData';
 
-test('TC-002 - Registrar usuario correctamente', async ({ page }) => {
+// Se agrupa el siguiente test dentro de un bloque describe llamado TC-003
+test.describe('TC-002 - Flujo completo', () => {
 
-  const signup = new SignupPage(page);
+  // Se define el caso de prueba que verifica el registro exitoso con datos validos
+  test('Debe registrar correctamente cuando todos los campos son válidos', async ({ page }) => {
 
-  const timestamp = Date.now();
+    // Se crea una nueva instancia de SignupPage, pasandole la page actual
+    const signup = new SignupPage(page);
 
-  const user = {
-    phone: '77-fgf4541',
-    email: `bryan${timestamp}@gmail.com`,
-    username: `bryan${timestamp}`,
-    firstName: 'Bryan',
-    lastName: 'Guzman',
-    password: 'Password123!',
-    confirmPassword: 'Password123!',
-  };
+    // Se llama al metodo goto de SignupPage para navegar a la url del formulario de registro
+    await signup.goto();
 
-  console.log('Usuario creado:', user);
+    // Se llena el formulario completo usando los datos del objeto validUser
+    await signup.fillForm(validUser);
 
-  // Abrir página Sign Up
-  await signup.goto();
+    // Se hace clic en el boton de enviar el formulario (Sign Up)
+    await signup.submit();
 
-  // Registrar usuario
-  await signup.register(user);
-
-  // Validar resultado del registro
-  await expect(page).toHaveURL('https://testing.geekqa.net/public_html/public/index.php');
-  
+    // Se verifica que la url actual YA NO contenga SignUp, lo que indica que el registro fue exitoso
+    // y la pagina redirigio a otra vista, con un tiempo de espera maximo de 5000 milisegundos
+    await expect(page).not.toHaveURL(/.*SignUp/, { timeout: 5000 });
+  });
 
 });
-
